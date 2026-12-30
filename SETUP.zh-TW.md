@@ -10,7 +10,9 @@
 
 ## SMTP 通知信
 
-在 Cloudflare 的 Workers & Pages → `uptimeflare_worker` → Settings → Variables and Secrets 新增，類型都選 Secret。儲存後立即生效，之後部署也會保留。
+在 Cloudflare 的 Workers & Pages → `uptimeflare_worker` → Settings → Variables and Secrets 設定。`SMTP_PASSWORD` 的類型必須選 Secret。儲存後立即生效，之後部署也會保留。
+
+`SMTP_HOST` 與 `SMTP_USERNAME` 寫在 `worker/wrangler.production.toml`，要改請改該檔案，否則部署時會被蓋回去。`SMTP_TO` 是個人信箱，而這個 repo 是公開的，所以只設定在 Cloudflare。
 
 | 名稱 | 必填 | 說明 |
 | --- | --- | --- |
