@@ -67,7 +67,14 @@ const workerConfig: WorkerConfig = {
       method: 'GET',
       checkProxy: region.checkProxy,
     }))
-  ),
+  ).concat({
+    // 暫時的 SMTP 測試項目，一定會失敗，測試後移除
+    id: 'smtp-test',
+    name: '通知信測試（請忽略）',
+    method: 'GET',
+    target: 'https://www.cotpear.com/',
+    expectedCodes: [599],
+  } as any),
   // SMTP 通知信，帳號密碼設定在 Cloudflare Worker 的 Secrets，請見 `SETUP.zh-TW.md`
   callbacks: createEmailCallbacks({
     gracePeriod: 2, // 連續故障 2 分鐘才寄信
