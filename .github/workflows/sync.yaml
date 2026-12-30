@@ -32,8 +32,8 @@ jobs:
           cat uptime.config.ts
           # Files of this repo that must survive the sync
           mkdir /tmp/origin
-          cp -r --parents uptime.config.ts custom smtp.tf smtp_override.tf SETUP.zh-TW.md \
-            public/logo-192x192.png .github/workflows/deploy.yml .github/workflows/sync.yaml /tmp/origin
+          cp -r --parents uptime.config.ts custom SETUP.zh-TW.md worker/wrangler.production.toml \
+            public/logo-192x192.png .github/workflows/sync.yaml /tmp/origin
 
       - name: Sync upstream changes
         id: sync
@@ -49,12 +49,8 @@ jobs:
           git rm -rf '*'
           cp -r /tmp/latest/. .
           cp -r /tmp/origin/. .
+          # Cloudflare builds and deploys this repo, the upstream workflow is not used
+          rm .github/workflows/deploy.yml
           git add .
           git commit -m "Sync latest code from upstream"
           git push
-
-      - name: Trigger deployment
-        if: ${{ inputs.override-token == '' }}
-        uses: benc-uk/workflow-dispatch@v1
-        with:
-          workflow: deploy.yml

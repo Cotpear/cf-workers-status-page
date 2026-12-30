@@ -9,7 +9,7 @@ type NotifyOptions = {
   maintenances: MaintenanceConfig[]
 }
 
-// SMTP settings are Worker secrets, set by `smtp_override.tf`
+// SMTP settings are Worker secrets, see `SETUP.zh-TW.md`
 function getSmtpConfig(env: any): SmtpConfig | null {
   const { SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, SMTP_FROM, SMTP_TO } = env
   if (!SMTP_HOST || !SMTP_USERNAME || !SMTP_PASSWORD || !SMTP_TO) return null

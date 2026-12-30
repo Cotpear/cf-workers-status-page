@@ -68,7 +68,7 @@ const workerConfig: WorkerConfig = {
       checkProxy: region.checkProxy,
     }))
   ),
-  // SMTP 通知信，帳號密碼設定在 GitHub Secrets，請見 `SETUP.zh-TW.md`
+  // SMTP 通知信，帳號密碼設定在 Cloudflare Worker 的 Secrets，請見 `SETUP.zh-TW.md`
   callbacks: createEmailCallbacks({
     gracePeriod: 2, // 連續故障 2 分鐘才寄信
     timeZone: 'Asia/Taipei',
