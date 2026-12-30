@@ -48,8 +48,8 @@ const sites: (Omit<MonitorTarget, 'method'> & { group: string })[] = [
 const pageConfig: PageConfig = {
   title: 'Cotpear Status Page',
   links: [{ link: 'https://www.cotpear.com/', label: 'Cotpear' }],
-  logo: '/logo-192x192.png',
-  favicon: '/logo-192x192.png',
+  logo: '/cotpear-logo.png',
+  favicon: '/cotpear-favicon.png',
   group: Object.fromEntries(
     sites.map((site) => [site.group, regions.map((region) => `${site.id}-${region.id}`)])
   ),

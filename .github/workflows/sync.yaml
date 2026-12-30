@@ -33,7 +33,7 @@ jobs:
           # Files of this repo that must survive the sync
           mkdir /tmp/origin
           cp -r --parents uptime.config.ts custom SETUP.zh-TW.md worker/wrangler.production.toml \
-            public/logo-192x192.png .github/workflows/sync.yaml /tmp/origin
+            public/cotpear-logo.png public/cotpear-favicon.png .github/workflows/sync.yaml /tmp/origin
 
       - name: Sync upstream changes
         id: sync
